@@ -71,17 +71,39 @@ Let's see what happens:
     http://localhost:3000/        ->  localhost
     file:///home/ofer/index.html  ->  file://home/ofer/index.html
 
-> The space between the second and third slash is for the host, including for `file://` URLs.
-> If left blank, it defaults to localhost.
-> You can make it explicit, in which case `document.domain` will return a good value:
+The space between the second and third slash is for the host, including for `file://` URLs.
+If left blank, it defaults to localhost.
+You can make it explicit, in which case `document.domain` will return a good value:
 
     URL                                        document.domain
     -------------------------------------      ---------------------------
     file://localhost/home/ofer/index.html  ->  localhost
 
-> But you'll have to manually add the 'localhost' part every time you open a new file.
+But you'll have to manually add the 'localhost' part every time you open a new file.
 
 ### Rooted Paths
+
+It is best to use relative links when creating your web pages, like `foo.html`, `subdir/bar.css`, and `../sibling/baz.js`.
+This allows for maximum flexibility during deployment — you can host your website on any domain and under any path (like `http://example.com/apps/myapp/`, and it will work fine.
+
+However, sometimes it's convenient or necessary to use a "rooted path", like `/path/to/file.css`, that is relative to the root path of the domain.
+Unfortunately, these links will break when you open the page as a file.
+
+Let's say you have the following two files on your computer:
+
+    /home/ofer/myapp/index.html
+    /home/ofer/myapp/other.html
+
+And you want to link from index.html to other.html:
+
+    # index.html
+    <html><body><a href="/other.html">other path</a></body></html>
+
+If you run the `serve` command in /home/ofer/myapp and go to `http://localhost:3000/`, it will work fine.
+The link will take you to `http://localhost:3000/other.html`.
+
+However, if you open the index.html as a file (`file:///home/ofer/myapp/index.html`) and click on the link, it will take you to `file:///other.html`, which will look in the root directory of your computer — which is, of course, the wrong place.
+
 
 
 
