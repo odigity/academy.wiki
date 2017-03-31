@@ -38,7 +38,7 @@ You can change that with the `-p` parameter:
 The localhost domain is a special domain that browsers and operating systems recognize as meaning "this computer".
 
 Technically, it translates to the IP address 127.0.0.1, which is a special IP address that means "this computer".
-You could use the IP address directly (http://127.0.0.1/), but some things work differently with IP address URLs, such as cookies which are tied to the domain.
+You could use the IP address directly (`http://127.0.0.1/`), but some things work differently with IP address URLs, such as cookies which are tied to the domain.
 Best to just use localhost.
 
 ## Open as a File
@@ -104,8 +104,42 @@ The link will take you to `http://localhost:3000/other.html`.
 
 However, if you open the index.html as a file (`file:///home/ofer/myapp/index.html`) and click on the link, it will take you to `file:///other.html`, which will look in the root directory of your computer — which is, of course, the wrong place.
 
+### Same-Origin Policy
 
+The [Same-Origin Policy](https://developer.mozilla.org/en-US/docs/Web/Security/Same-origin_policy) restricts how a document or script loaded from one origin can interact with a resource from another origin.
+Two pages have the same origin if the protocol, port, and host are the same for both pages.
 
+The details are complicated, so click the above link if you want to know more.
+The two most affected features are cookies and localStorage.
 
+**localStorage**
 
+Access to data stored in the browser such as localStorage and IndexedDB are separated by origin.
+Each origin gets its own separate storage, and JavaScript in one origin cannot read from or write to the storage belonging to another origin.
 
+**Cookies**
+
+Cookies use a separate definition of origins.
+
+A page can set a cookie for its own domain or any parent domain, as long as the parent domain is not a public suffix.
+The browser will make a cookie available to the given domain including any sub-domains, no matter which protocol (http/https) or port is used.
+
+When you set a cookie, you can limit its availability using the Domain, Path, Secure and Http-Only flags.
+
+**File URI Differences**
+
+According to [MDN](https://developer.mozilla.org/en-US/docs/Same-origin_policy_for_file:_URIs):
+
+> "A file can read another file only if the parent directory of the originating file is an ancestor directory of the target file."
+
+and
+
+> "For cross-window DOM access, each file is treated as a separate origin."
+
+When I tested this using my [localStorage Explorer](https://github.com/odigity/academy/tree/master/apps/lsexplorer) app, I got the following results:
+
+* In both browsers, an app loaded from `localhost:3001` was allocated a separate localStorage area than an app loaded from `localhost:3000`.
+* In Chrome, all file URIs share the same localStorage area, but writes do not trigger `storage` events in other tabs.
+* In Firefox, the same file URI loaded in two different tabs share a localStorage area and trigger `storage events in the other, but each distinct file URI is allocated a separate localStorage area.
+
+Just another reason to avoid `file://` URIs.
