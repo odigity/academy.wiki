@@ -10,7 +10,7 @@ The best way to work is to run a web server on your desktop and access the the s
 That most closely simulates real-world conditions, with a web browser connecting to a web server and speaking HTTP.
 (The browser behaves slightly differently when you simply open a file directly.  See [Open as a File](#open-as-a-file) for details.)
 
-**serve (NPM package)**
+**serve** (NPM package)
 
 Since you should have [Node.js](https://nodejs.org/en/download/) installed on your desktop for dev purposes anyway, the easiest way to run a web server is install the [serve](https://www.npmjs.com/package/serve) NPM package:
 
@@ -46,9 +46,44 @@ Best to just use localhost.
 Alternatively, you can view a file in your browser by opening it directly, either by using File -> Open File and navigating to the file on your computer, or simply dragging the file onto the browser window.
 Either one will result in a URL that uses the `file://` protocol instead of `http://`, which will look something like this:
 
-    Chrome:   file:///C:/Users/Jon/Documents/Home%20Schooling/Mosaic/Grid%20Game/index.html
-    Firefox:  file:///C:/Users/Jon/Documents/Home%20Schooling/Mosaic/Grid%20Game/index.html
-    IE:       C:\Users\Jon\Documents\Home Schooling\Mosaic\Grid Game\index.html  (HORRIBLE!)
+    Chrome:   file:///C:/Users/Jon/Documents/Mosaic/Grid%20Game/index.html
+    Firefox:  file:///C:/Users/Jon/Documents/Mosaic/Grid%20Game/index.html
+    IE:       C:\Users\Jon\Documents\Mosaic\Grid Game\index.html  (HORRIBLE!)
+
+However, I don't recommend this.
+Let's discuss why.
+
+_All tests performed on Firefox and Chrome on Ubuntu._
+
+### Domain and Base URL
+
+The most obvious different is that DOM properties and methods having to do with the domain will not work as expected.
+Here is an example:
+
+**document.domain**
+
+The `document.domain` property returns the domain portion of the URL.
+Let's see what happens:
+
+    URL                               document.domain
+    ----------------------------      ---------------------------
+    http://www.google.com/        ->  www.google.com
+    http://localhost:3000/        ->  localhost
+    file:///home/ofer/index.html  ->  file://home/ofer/index.html
+
+> The space between the second and third slash is for the host, including for `file://` URLs.
+> If left blank, it defaults to localhost.
+> You can make it explicit, in which case `document.domain` will return a good value:
+
+    URL                                        document.domain
+    -------------------------------------      ---------------------------
+    file://localhost/home/ofer/index.html  ->  localhost
+
+> But you'll have to manually add the 'localhost' part every time you open a new file.
+
+### Rooted Paths
+
+
 
 
 
