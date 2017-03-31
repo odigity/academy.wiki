@@ -18,7 +18,7 @@ Let's use `http://www.example.com:80/help/search.html?query=monkey&results=10` a
 #### Fragments
 
 You will sometimes see URLs with a section at the end that looks like `#something`.
-Example: https://github.com/odigity/academy/wiki/Web-Basics-%E2%80%94-URLs#fragments
+Example: https://github.com/odigity/academy/wiki/Web-Basics-—-URLs#fragments
 
 This is called a _fragment_, and is not actually passed to the web server.
 Instead, after the page is loaded, the browser will look for the _fragment identifier_ (usually in the form of an `id` HTML attribute) in the page and scroll the page down to that point.
