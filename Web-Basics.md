@@ -26,4 +26,4 @@ Dive deeper...
 
 * [[Web Basics — URLs]]
 * [[Web Basics — HTTP]]
-* [[Web Basics — Localhost]]
+* [[Web Basics — Working Locally]]
