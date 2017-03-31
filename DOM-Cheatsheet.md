@@ -282,6 +282,68 @@ NodeList objects can also be indexed like an array:
 
 ## Events
 
+When an event occurs (like a mouse click), an event object is created and then propagated through the DOM in a particular order in two phases.
+In each phase, event listeners in the propagation path configured for that phase with be triggered.
+
+### Phases
+
+**Capturing Phase**
+
+In the capturing phase, the event is passed first to the window object, then the document object, then the &lt;html&gt; element, and so on down the path to the target — in the case of a `click` event, to the element that was clicked.
+
+At each step, if the object receiving the event has any event listeners configured for that event type, they will be triggered one after another (unless one of them calls `event.stopPopagation()`).
+
+This is an older phase, and is no longer recommended.
+Set your event listeners to use the _bubbling phase_ instead.
+
+**Bubbling Phase**
+
+The bubbling phase is like the capturing phase, but in reverse order — the event is passed to the target element first, then "bubbles" up the DOM from parent to parent until reaching document and finally window.
+
+### Adding Event Listeners
+
+There are three ways to add an event listener.
+
+**Inline**
+
+You can specify an event listener right in your HTML:
+
+    <button onclick="alert('Hello world!')">
+
+But it's not very readable or maintainable.
+
+**Handler Properties**
+
+This is an older way that only allows one handler per element/event combination:
+
+    myButton.onclick = function (event) { alert('Hello world'); };
+
+**addEventListener()**
+
+    myButton.addEventListener( 'click', function (event) { alert('Hello world'); }, false );
+
+This is a method on the [EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) interface, and is the recommended way.
+
+### EventTarget
+
+The [EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) interface is implemented by all objects that can receive events and may have listeners for them, including [Window](https://developer.mozilla.org/en-US/docs/Web/API/Window), [Document](https://developer.mozilla.org/en-US/docs/Web/API/Document), and all [Nodes](https://developer.mozilla.org/en-US/docs/Web/API/Node).
+
+**Useful Methods**
+
+        addEventListener( type, listener[, options] )
+        addEventListener( type, listener[, useCapture] )
+            type        := string (ex: 'click')
+            listener    := function or EventListener object
+            options     := object
+                capture := true -> dispatch to listener before child EventTargets
+                once    := true -> remove listener after first invocation
+                passive := true -> listener will never call preventDefault()
+            useCapture  := true -> dispatch to listener before child EventTargets
+        dispatchEvent( event )      -- dispatches Event at EventTarget; returns false if any event handlers called preventDefault(), else true
+        removeEventListener( ... )  -- expects same arguments as addEventListener
+
+### Event
+
 **Useful Properties**
 
 * `` — ?
