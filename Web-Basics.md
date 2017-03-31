@@ -41,10 +41,10 @@ Let's use `http://www.example.com:80/help/search.html?query=monkey&results=10` a
 HTTP standards for HyperText Transfer Protocol, and is a text-based client/server network protocol, usually spoken over a TCP connection.
 It uses a simple request/response loop to let web clients (usually browsers) fetch web resources (usually HTML documents) from web servers.
 
-**Requests**
+**Request Messages**
 
-After establishing the connection, the browser will use HTTP to request a web resource
-The request will look something like this:
+After establishing the connection, the browser will use HTTP to request a web resource by sending a _request message_.
+It will look something like this:
 
 ```
 GET /docs/index.html HTTP/1.1
@@ -56,7 +56,7 @@ User-Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)
 (blank line)
 ```
 
-**Request Line**
+**The Request Line**
 
 The first line, called the _request line_ or _start line_, has three parts:
 
@@ -74,13 +74,23 @@ Each header consists of a name, a colon (:), and a value, and is terminated by a
 
 For example, the `Accept-Language` header informs the web server what languages the client (or user) is willing and able to consume.
 
-**Host Header**
+(See: [Headers](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers))
 
-The `Host` header was introduced with HTTP/1.1, and is of special importance.
+**The Host Header**
 
-**Response**
+The `Host` header is of special importance.
+When you tell the browser to request a web resource, it converts the domain name to an IP address, then connects to that IP address.
+However, multiple domains can point to the same IP address, and since the request line only specifies that path (not the domain), the web server might not know which web site you're trying to reach.
 
-The web server will respond (also using HTTP) with the requested resource or an error message.
+The host header was introduced (and made required) in HTTP/1.1 to solve this problem.
+The value is simply the domain and (optionally) the port.
+Example: `www.google.com` or `www.google.com:80`
+
+**Response Messages**
+
+The web server will respond (also using HTTP) with a _response message_ with may or may not include either the requested resource or an error message.
+
+If the request is successful, the response will look something like this:
 
 ```
 HTTP/1.1 200 OK
@@ -93,16 +103,30 @@ Content-Length: 44
 Connection: close
 Content-Type: text/html
 X-Pad: avoid browser bug
-  
+(empty line)  
 <html><body><h1>It works!</h1></body></html>
 ```
 
+**Status Line**
 
-URL
- - domain
- - port
-localhost
-HTML
-CSS
-JavaScript
-DOM
+The first line, called the _status line_, has three parts:
+
+* HTTP Version
+* Status Code — A three-digit number indicating a particular success or failure condition.  The most common are 200 (successful GET) and 404 (resource not found error)  (See: [Status Codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status))
+* Status Text — A text label for the status code that's easier to understand if you don't have the codes memorized.  (200 -> `OK`, 404 -> `Not Found`, etc)
+
+**Response Headers**
+
+Like request headers.
+(They even share many of the same header names for the same purpose.)
+
+**Response Body**
+
+The last part of the response message (after the empty line) will contain either the requested resource or a longer error message / document.
+
+Both are optional.
+For example, when you make an HTTP request using the `HEAD` method, it only returns headers with no body.
+
+
+---
+To do: localhost, HTML, CSS, JavaScript, DOM
