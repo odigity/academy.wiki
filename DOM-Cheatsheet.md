@@ -171,6 +171,43 @@ All nodes except [Attr](https://developer.mozilla.org/en-US/docs/Web/API/Attr) (
 
 ## HTML Elements
 
+There are subtypes for each kind of tag, like [HTMLParagraphElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLParagraphElement) for &lt;p&gt; tags and [HTMLImageElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement) for &lt;img&gt; tags, each with their own unique properties and methods.
+
+However, they all inherit the [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) interface, which in turn inherits the [Element](https://developer.mozilla.org/en-US/docs/Web/API/Element) interface.
+For our purposes, we will consider Element and HTMLElement two halves of the same common HTML element object interface, and both halves will be combined here in a single list.
+(The difference only matters if you plan to work with XML or SVG documents.)
+
+**Useful Properties**
+
+* `attributes` — live [NamedNodeMap](https://developer.mozilla.org/en-US/docs/Web/API/NamedNodeMap) collection of attributes (like `id` and `name`)
+* `classList` — live [DOMTokenList](https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList) collection of class names
+* `className` — value of `class` attribute
+* `dataset` — a [DOMStringMap](https://developer.mozilla.org/en-US/docs/Web/API/DOMStringMap) collection of data attributes (`data-*`)
+* `id` — value of `id` attribute
+* `innerHTML` — the element's descendants as HTML
+* `isContentEditable` — true/false
+* `name` — value of `name` attribute (only for: a, applet, button, form, frame, iframe, img, input, map, meta, object, param, select, textarea)
+* `outerHTML` — the element _and_ its descendants as HTML
+* `style` — a [CSSStyleDeclaration](https://developer.mozilla.org/en-US/docs/Web/API/CSSStyleDeclaration) object that represents only the element's inline `style` attribute; can be set by assigning a string directly, which forwards it as `style.cssText = value`
+* `tabIndex` — tab order of element
+* `tagName` — the tag name, uppercased (example: `DIV`)
+* `title` — value of `title` attribute, which is displayed as a "tool tip" on mouse hover
+
+**Useful Methods**
+
+* `blur()` — removes focus
+* `click()` — simulates a mouse click on the element (exception: will not cause an &lt;a&gt; element to initiate navigation)
+* `closest( selector_string )` — returns closest matching ancestor element or null [EXPERIMENTAL]
+* `focus()` — sets focus on element if focusable
+* `getAttribute( name )` — returns attribute value
+* `getElementsByClassName( names )` — returns [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) of elements in subtree with given class names (whitespace-separated)
+* `getElementsByTagName( name )` — returns live [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) of elements in subtree with given tag name (or '*' for all)
+* `hasAttribute( name )` — true/false
+* `hasAttributes()` — true/false
+* `matches( selector_string )` — true if element matches selector string
+* `removeAttribute( name )` — what it says
+* `setAttribute( name, value )` — boolean attributes are considered to be true if they're present on the element at all, regardless of their actual value; as a rule, you should specify the empty string (`""`) in value
+
 ## Collections
 
 **HTMLCollection**
