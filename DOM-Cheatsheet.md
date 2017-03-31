@@ -303,8 +303,6 @@ Set your event listeners to use the _bubbling phase_ instead.
 
 The bubbling phase is like the capturing phase, but in reverse order — the event is passed to the target element first, then "bubbles" up the DOM from parent to parent until reaching document and finally window.
 
-unless one of them calls `event.stopPopagation()`
-
 ### Cancel and Stop
 
 * **cancel** — To cancel an event is to prevent the default action from occurring.
@@ -358,7 +356,7 @@ The [EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) 
 ### Event
 
 Each type of event has its own interface which may include unique properties and methods.
-However, they all inherit from the Event interface — some directly (like `[submit](https://developer.mozilla.org/en-US/docs/Web/Events/submit)`), some indirectly (like `[click](https://developer.mozilla.org/en-US/docs/Web/Events/click)`, which inherits from `[MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent)`, which inherits from `[UIEvent](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent)`, which inherits from Event).
+However, they all inherit from the Event interface — some directly (like [submit](https://developer.mozilla.org/en-US/docs/Web/Events/submit)), some indirectly (like [click](https://developer.mozilla.org/en-US/docs/Web/Events/click), which inherits from [MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent), which inherits from [UIEvent](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent), which inherits from Event).
 
 See the [Event Reference](https://developer.mozilla.org/en-US/docs/Web/Events) for a list of all events.
 
@@ -375,15 +373,15 @@ See the [Event Reference](https://developer.mozilla.org/en-US/docs/Web/Events) f
 * `timeStamp` — the time at which the event was created, in milliseconds since epoch
 * `type` — the name of the event (case-insensitive)
 
+**Useful Methods**
+
+* `preventDefault()` — cancels the event (if it is cancelable) without stopping further propagation of the event
+* `stopImmediatePropagation()` — if several listeners are attached to the same element for the same event type and one of them calls `stopImmediatePropagation()`, no remaining listeners will be called
+* `stopPropagation()` — prevents further propagation of the current event in the capturing and bubbling phases without canceling the default action
+
 **Phase Constants**
 
 * `Event.NONE` (0) -> No event is being processed at this time.
 * `Event.CAPTURING_PHASE` (1) -> The event is being propagated through the target's ancestor objects.  This process starts with the Window, then Document, then the HTMLHtmlElement, and so on.
 * `Event.AT_TARGET` (2) -> The event has arrived at the event's target.  If `event.bubbles` is false, processing the event is finished after this phase is complete.
 * `Event.BUBBLING_PHASE` (3) -> The event is propagating back up through the target's ancestors in reverse order, starting with the parent, and eventually reaching the containing Window.
-
-**Useful Methods**
-
-* `preventDefault()` — cancels the event (if it is cancelable) without stopping further propagation of the event
-* `stopImmediatePropagation()` — if several listeners are attached to the same element for the same event type and one of them calls `stopImmediatePropagation()`, no remaining listeners will be called
-* `stopPropagation()` — prevents further propagation of the current event in the capturing and bubbling phases without canceling the default action
