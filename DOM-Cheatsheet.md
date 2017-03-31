@@ -283,7 +283,10 @@ NodeList objects can also be indexed like an array:
 ## Events
 
 When an event occurs (like a mouse click), an event object is created and then propagated through the DOM in a particular order in two phases.
+
 In each phase, event listeners in the propagation path configured for that phase with be triggered.
+
+Finally, if the event has a default action associated with it (like a form submit), that action will taken.
 
 ### Phases
 
@@ -291,7 +294,7 @@ In each phase, event listeners in the propagation path configured for that phase
 
 In the capturing phase, the event is passed first to the window object, then the document object, then the &lt;html&gt; element, and so on down the path to the target — in the case of a `click` event, to the element that was clicked.
 
-At each step, if the object receiving the event has any event listeners configured for that event type, they will be triggered one after another (unless one of them calls `event.stopPopagation()`).
+At each step, if the object receiving the event has any event listeners configured for that event type, they will be triggered one after another.
 
 This is an older phase, and is no longer recommended.
 Set your event listeners to use the _bubbling phase_ instead.
@@ -299,6 +302,13 @@ Set your event listeners to use the _bubbling phase_ instead.
 **Bubbling Phase**
 
 The bubbling phase is like the capturing phase, but in reverse order — the event is passed to the target element first, then "bubbles" up the DOM from parent to parent until reaching document and finally window.
+
+unless one of them calls `event.stopPopagation()`
+
+### Cancel and Stop
+
+* **cancel** — To cancel an event is to prevent the default action from occurring.
+* **stop** — To stop an event is to prevent the event from propagating further.
 
 ### Adding Event Listeners
 
@@ -320,7 +330,11 @@ This is an older way that only allows one handler per element/event combination:
 
 **addEventListener()**
 
-    myButton.addEventListener( 'click', function (event) { alert('Hello world'); }, false );
+    myButton.addEventListener(
+        'click',
+        function (event) { alert('Hello world'); },
+        false
+    );
 
 This is a method on the [EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) interface, and is the recommended way.
 
@@ -330,29 +344,46 @@ The [EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) 
 
 **Useful Methods**
 
-        addEventListener( type, listener[, options] )
-        addEventListener( type, listener[, useCapture] )
-            type        := string (ex: 'click')
-            listener    := function or EventListener object
-            options     := object
-                capture := true -> dispatch to listener before child EventTargets
-                once    := true -> remove listener after first invocation
-                passive := true -> listener will never call preventDefault()
-            useCapture  := true -> dispatch to listener before child EventTargets
-        dispatchEvent( event )      -- dispatches Event at EventTarget; returns false if any event handlers called preventDefault(), else true
-        removeEventListener( ... )  -- expects same arguments as addEventListener
+* `addEventListener( type, listener[, options|useCapture] )`
+    * type -> string (example: `click`)
+    * listener -> function
+    * options -> object
+        * capture -> true = dispatch to listener before child targets
+        * once -> true = remove listener after first invocation
+        * passive -> true = listener will never call `preventDefault()`
+    * useCapture -> true = dispatch to listener before child targets
+* `dispatchEvent( event )` — dispatches event at target; returns false if any event handlers called `preventDefault()`, else true
+* `removeEventListener( ... )` — expects same arguments as `addEventListener()`
 
 ### Event
 
+Each type of event has its own interface which may include unique properties and methods.
+However, they all inherit from the Event interface — some directly (like `[submit](https://developer.mozilla.org/en-US/docs/Web/Events/submit)`), some indirectly (like `[click](https://developer.mozilla.org/en-US/docs/Web/Events/click)`, which inherits from `[MouseEvent](https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent)`, which inherits from `[UIEvent](https://developer.mozilla.org/en-US/docs/Web/API/UIEvent)`, which inherits from Event).
+
+See the [Event Reference](https://developer.mozilla.org/en-US/docs/Web/Events) for a list of all events.
+
 **Useful Properties**
 
-* `` — ?
-* `` — ?
-* `` — ?
+* `bubbles` — boolean indicating whether the event bubbles up through the DOM or not
+* `cancelable` — boolean indicating whether the event is cancelable
+* `currentTarget` — the current target for the event, as the event traverses the DOM (it always refers to the element to which the event handler has been attached, as opposed to `event.target` which identifies the element on which the event occurred)
+* `deepPath` — an array of DOM Nodes through which the event has bubbled [EXPERIMENTAL]
+* `defaultPrevented` — indicates whether or not preventDefault() has been called on the event
+* `eventPhase` — integer indicating which phase of the event flow is being processed (see chart below)
+* `isTrusted` — boolean indicating whether or not the event was initiated by the browser (after a user click for instance) or by a script
+* `target` — reference to the target to which the event was originally dispatched
+* `timeStamp` — the time at which the event was created, in milliseconds since epoch
+* `type` — the name of the event (case-insensitive)
+
+**Phase Constants**
+
+* `Event.NONE` (0) -> No event is being processed at this time.
+* `Event.CAPTURING_PHASE` (1) -> The event is being propagated through the target's ancestor objects.  This process starts with the Window, then Document, then the HTMLHtmlElement, and so on.
+* `Event.AT_TARGET` (2) -> The event has arrived at the event's target.  If `event.bubbles` is false, processing the event is finished after this phase is complete.
+* `Event.BUBBLING_PHASE` (3) -> The event is propagating back up through the target's ancestors in reverse order, starting with the parent, and eventually reaching the containing Window.
 
 **Useful Methods**
 
-* `` — ?
-* `` — ?
-* `` — ?
-
+* `preventDefault()` — cancels the event (if it is cancelable) without stopping further propagation of the event
+* `stopImmediatePropagation()` — if several listeners are attached to the same element for the same event type and one of them calls `stopImmediatePropagation()`, no remaining listeners will be called
+* `stopPropagation()` — prevents further propagation of the current event in the capturing and bubbling phases without canceling the default action
