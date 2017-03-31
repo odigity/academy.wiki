@@ -208,6 +208,24 @@ For our purposes, we will consider Element and HTMLElement two halves of the sam
 * `removeAttribute( name )` — what it says
 * `setAttribute( name, value )` — boolean attributes are considered to be true if they're present on the element at all, regardless of their actual value; as a rule, you should specify the empty string (`""`) in value
 
+## Text Nodes
+
+The [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) interface inherits from the [CharacterData](https://developer.mozilla.org/en-US/docs/Web/API/CharacterData) interface, but for simplicity's sake, both interfaces will be combined here.
+
+**Useful Properties**
+
+* `data` — string with text contents of node
+* `length` — length of `data`
+
+**Useful Methods**
+
+* `appendData( string )` — appends the string to `data`
+* `deleteData( ? )` — remove the specified amount of characters starting at the specified offset in `data`
+* `insertData( ? )` — insert the specified characters at the specified offset in `data`
+* `replaceData( ? )` — replace the specified amount of characters starting at the specified offset in `data`
+* `splitText( offset )` — breaks the Text node into two nodes at the specified offset, keeping both nodes in the tree as siblings
+* `substringData( ? )` — returns substring of `data` using specified length and offset
+
 ## Collections
 
 **HTMLCollection**
