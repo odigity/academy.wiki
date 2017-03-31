@@ -231,6 +231,10 @@ The [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) interface inhe
 You may have noticed that many properties and methods return more objects with their own interfaces, especially when returning a collection of items.
 The two most important collection interfaces are [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) and [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList).
 
+**Live vs Non-Live**
+
+If a property or method says it returns a "live" collection, it means that collection will continue to be updated to reflect the current state of the DOM even after it is returned to you.
+
 ### HTMLCollection
 
 Most commonly returned by:
