@@ -228,9 +228,69 @@ The [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) interface inhe
 
 ## Collections
 
-**HTMLCollection**
+You may have noticed that many properties and methods return more objects with their own interfaces, especially when returning a collection of items.
+The two most important collection interfaces are [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) and [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList).
 
-**NodeList**
+### HTMLCollection
+
+Most commonly returned by:
+
+* `document.getElementsByClassName()`
+* `document.getElementsByTagName()`
+* `document.forms`
+* `document.images`
+* `<element>.getElementsByClassName()`
+* `<element>.getElementsByTagName()`
+
+**Useful Properties**
+
+* `length` — returns number of elements in collection
+
+**Useful Methods**
+* `item( index )` — same as `collection[index]`
+* `namedItem( name )` — returns first element matched by `id` or `name` attribute
+* `.<name>` — exposes property-style access to elements (example: `document.forms.myForm`)
+
+HTMLCollection objects can also be indexed like an array:
+
+    myCollection[4]
+
+### NodeList
+
+Most commonly returned by:
+
+* `document.getElementsByName()`
+* `document.links`
+* `<node>.childNodes`
+* `<node>.querySelectorAll()`
+
+**Useful Properties**
+
+* `length` — returns number of elements in collection
+
+**Useful Methods**
+
+* `entries()` — returns iterator for index/Node pairs (example: `for (var entry of list.entries()) {}`)
+* `forEach( callback )` — callback receives: `currentValue`, `currentIndex`, `listObj`
+* `item( index )` — same as `nodelist[index]`
+* `keys()` — returns iterator for index values (example: `for (var index of list.keys()) {}`)
+* `values()` — returns iterator for Node values (example: `for (var node of list.values()) {}`)
+
+NodeList objects can also be indexed like an array:
+
+    nodeList[4]
 
 ## Events
+
+**Useful Properties**
+
+* `` — ?
+* `` — ?
+* `` — ?
+
+**Useful Methods**
+
+* `` — ?
+* `` — ?
+* `` — ?
 
