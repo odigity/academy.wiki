@@ -65,7 +65,7 @@ Examples:
 
 Since the [window](https://developer.mozilla.org/en-US/docs/Web/API/Window) object is the global object, you don't need to use `window.` to access its properties and methods, though sometimes it helps to make the situation more clear to others reading your code.
 
-***Useful Properties***
+**Useful Properties**
 
 * `console` — the [Console](https://developer.mozilla.org/en-US/docs/Web/API/Console) object, which you will frequently use to write messages to the console while debugging your code (`console.log(msg)`)
 * `document` — the [Document](https://developer.mozilla.org/en-US/docs/Web/API/document) object
@@ -77,21 +77,59 @@ Since the [window](https://developer.mozilla.org/en-US/docs/Web/API/Window) obje
 * `scrollX` — the number of pixels that the document has already been scrolled horizontally
 * `scrollY` — the number of pixels that the document has already been scrolled vertically
 
-***Useful Methods***
+**Useful Methods**
 
 * `alert( msg )` — pops open a dialog box with the specified message
 * `close()` — closes window (only works on windows opened by a script in the first place)
 * `confirm( msg )` — like alert(), but with OK and Cancel buttons; returns boolean result
-* `open( url, name, options )` — creates and returns new Window object; see [docs](https://developer.mozilla.org/en-US/docs/Web/API/Window/open) for details
+* `open( url, name, options )` — creates and returns new window object; see [open() docs](https://developer.mozilla.org/en-US/docs/Web/API/Window/open) for details
 * `prompt( msg, default )` — like alert(), but prompts user for input, which is returned
 * `scrollBy( x, y )` — scroll document by given amount
 * `scrollTo( x, y )` — scroll document until coordinates are in top-left corner
 
 ## The Document Object
 
+The [document](https://developer.mozilla.org/en-US/docs/Web/API/Document) object is the root node in the DOM tree, and is accessible via the `document` property on the window object.
+
+**Useful Properties**
+
+* `activeElement` — the currently focused element (or body/null of no element focused)
+* `body` — the &lt;body&gt; or &lt;frameset&gt; element
+* `documentElement` — the document's first child [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) (normally the &lt;html&gt; element)
+* `forms` — list of all &lt;form&gt; elements (list -> [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) object)
+* `head` — the &lt;head&gt; element
+* `images` — an list of all images (list -> [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) object)
+* `lastModified` — the timestamp (string) on which the document was last modified
+* `links` — list of all hyperlinks (list -> [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) object)
+* `referrer` — the referring URI
+* `title` — sets/gets document title
+
+**Useful Methods**
+
+* `createAttribute( name )` — creates and returns [Attr](https://developer.mozilla.org/en-US/docs/Web/API/Attr) node
+* `createComment( content )` — creates and returns [Comment](https://developer.mozilla.org/en-US/docs/Web/API/Comment) node
+* `createElement( tag )` — creates and returns appropriate [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) node ([HTMLUnknownElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLUnknownElement) if tag not recognized)
+* `createEvent( type )` — creates and returns [Event](https://developer.mozilla.org/en-US/docs/Web/API/Event) object (see docs for types)
+* `createTextNode( content )` — creates and returns [CharacterData](https://developer.mozilla.org/en-US/docs/Web/API/CharacterData) node
+* `elementFromPoint(  x, y )` — returns the topmost element at the specified coordinates
+* `hasFocus()` — returns true if the focus is currently located anywhere inside the document
+* `getElementById( id )` — returns specified [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement), or null
+* `getElementsByClassName( names )` — returns [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) of elements with given class names (whitespace-separated)
+* `getElementsByName( name )` — returns live [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) of matching elements
+* `getElementsByTagName( name )` — returns live [HTMLCollection](https://developer.mozilla.org/en-US/docs/Web/API/HTMLCollection) of elements with given tag name (or '*' for all)
+* `normalizeDocument( ? )` — replaces entities, normalizes text nodes, etc.
+* `querySelector( selector )` — returns first matching [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement)
+* `querySelectorAll( selector )` — returns non-live [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) all matching [HTMLElements](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement)
+
 ## Nodes
 
-## NodeLists
+## HTML Elements
+
+## Collections
+
+**HTMLCollection**
+
+**NodeList**
 
 ## Events
 
