@@ -61,5 +61,37 @@ Examples:
 * `p.warning, p.note` -> _returns all p elements whose class is either 'warning' or 'note'_
 * `#main, #basic, #exclamation` -> _returns first element whose ID is one of 'main', 'basic', or 'exclamation'_
 
+## The Window Object
 
+Since the [window](https://developer.mozilla.org/en-US/docs/Web/API/Window) object is the global object, you don't need to use `window.` to access its properties and methods, though sometimes it helps to make the situation more clear to others reading your code.
+
+***Useful Properties***
+
+* `console` — the [Console](https://developer.mozilla.org/en-US/docs/Web/API/Console) object, which you will frequently use to write messages to the console while debugging your code (`console.log(msg)`)
+* `document` — the [Document](https://developer.mozilla.org/en-US/docs/Web/API/document) object
+* `history` — the [History](https://developer.mozilla.org/en-US/docs/Web/API/History) object
+* `innerHeight` — the height (in pixels) of the viewport, including the horizontal scrollbar (if rendered)
+* `innerWidth` — the width (in pixels) of the viewport, including the vertical scrollbar (if rendered)
+* `localStorage` — the [localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) API
+* `location` — the [Location](https://developer.mozilla.org/en-US/docs/Web/API/Location) object, which you can use to get/set the current location (the URL in the location bar)
+* `scrollX` — the number of pixels that the document has already been scrolled horizontally
+* `scrollY` — the number of pixels that the document has already been scrolled vertically
+
+***Useful Methods***
+
+* `alert( msg )` — pops open a dialog box with the specified message
+* `close()` — closes window (only works on windows opened by a script in the first place)
+* `confirm( msg )` — like alert(), but with OK and Cancel buttons; returns boolean result
+* `open( url, name, options )` — creates and returns new Window object; see [docs](https://developer.mozilla.org/en-US/docs/Web/API/Window/open) for details
+* `prompt( msg, default )` — like alert(), but prompts user for input, which is returned
+* `scrollBy( x, y )` — scroll document by given amount
+* `scrollTo( x, y )` — scroll document until coordinates are in top-left corner
+
+## The Document Object
+
+## Nodes
+
+## NodeLists
+
+## Events
 
