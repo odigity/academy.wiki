@@ -149,6 +149,26 @@ Thus, while each type has its own interface custom interface, they all inherit a
 * `removeChild( Node )` — removes child
 * `replaceChild( newNode, oldNode )` — replaces oldNode with newNode
 
+Additionally...
+
+**ChildNode**
+
+All nodes except [Attr](https://developer.mozilla.org/en-US/docs/Web/API/Attr) (attribute) implement the methods of the [ChildNode](https://developer.mozilla.org/en-US/docs/Web/API/ChildNode) interface:
+
+* `after( Nodes|strings )` — inserts after this node
+* `before( Nodes|strings )` — inserts before this node
+* `remove()` — removes node from parent
+* `replaceWith( Nodes|strings )` — replace node
+
+**ParentNode**
+
+[Element](https://developer.mozilla.org/en-US/docs/Web/API/Element) nodes implement the methods of the [ParentNode](https://developer.mozilla.org/en-US/docs/Web/API/ParentNode) interface:
+
+* `append( Nodes|strings )` — inserts after last child [EXPERIMENTAL]
+* `prepend( Nodes|strings )` — inserts before first child [EXPERIMENTAL]
+* `querySelector( selector_string )` — first matching [Element](https://developer.mozilla.org/en-US/docs/Web/API/Element) in subtree
+* `querySelectorAll( selector_string )` — non-live [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) of matching [Elements](https://developer.mozilla.org/en-US/docs/Web/API/Element) in subtree
+
 ## HTML Elements
 
 ## Collections
