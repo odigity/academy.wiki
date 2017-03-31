@@ -11,14 +11,14 @@ The DOM (Document Object Model) is the standardized API provided by browsers to 
 
 **Interfaces**
 
-> [CharacterData](https://developer.mozilla.org/en-US/docs/Web/API/CharacterData) |
-[Document](https://developer.mozilla.org/en-US/docs/Web/API/Document) |
+> [Document](https://developer.mozilla.org/en-US/docs/Web/API/Document) |
 [Element](https://developer.mozilla.org/en-US/docs/Web/API/Element) |
 [Event](https://developer.mozilla.org/en-US/docs/Web/API/Event) |
 [EventTarget](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget) |
 [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) |
 [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) |
 [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) |
+[Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) |
 [Window](https://developer.mozilla.org/en-US/docs/Web/API/Window)
 
 ## The Host Object
@@ -35,7 +35,7 @@ In the browser, the host object is the window object.  When you access the built
 
 **The HTML Document**
 
-The DOM provides a representation of the HTML document _(`Document`)_ as a tree of nodes _(`Node`)_ possessing various properties and methods.  HTML elements _(`Element` + `HTMLElement`)_, text _(`CharacterData`)_, and comments _(`Comment`)_ are all nodes in the tree.  Even the attributes _(`Attr`)_ on HTML elements (like `id` and `class`) are nodes, though you rarely use them as such.
+The DOM provides a representation of the HTML document _(`Document`)_ as a tree of nodes _(`Node`)_ possessing various properties and methods.  HTML elements _(`Element` + `HTMLElement`)_, text _(`Text`)_, and comments _(`Comment`)_ are all nodes in the tree.  Even the attributes _(`Attr`)_ on HTML elements (like `id` and `class`) are nodes, though you rarely use them as such.
 
 **Whitespace**
 
@@ -110,7 +110,7 @@ The [document](https://developer.mozilla.org/en-US/docs/Web/API/Document) object
 * `createComment( content )` — creates and returns [Comment](https://developer.mozilla.org/en-US/docs/Web/API/Comment) node
 * `createElement( tag )` — creates and returns appropriate [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) node ([HTMLUnknownElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLUnknownElement) if tag not recognized)
 * `createEvent( type )` — creates and returns [Event](https://developer.mozilla.org/en-US/docs/Web/API/Event) object (see docs for types)
-* `createTextNode( content )` — creates and returns [CharacterData](https://developer.mozilla.org/en-US/docs/Web/API/CharacterData) node
+* `createTextNode( content )` — creates and returns [Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) node
 * `elementFromPoint(  x, y )` — returns the topmost element at the specified coordinates
 * `hasFocus()` — returns true if the focus is currently located anywhere inside the document
 * `getElementById( id )` — returns specified [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement), or null
@@ -122,6 +122,32 @@ The [document](https://developer.mozilla.org/en-US/docs/Web/API/Document) object
 * `querySelectorAll( selector )` — returns non-live [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) all matching [HTMLElements](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement)
 
 ## Nodes
+
+HTML elements (tags), attributes (like `id` and `class`), comments, and even text are all represented as nodes in the DOM tree.
+Thus, while each type has its own interface custom interface, they all inherit and implement the [Node](https://developer.mozilla.org/en-US/docs/Web/API/Node) interface.
+
+**Useful Properties**
+
+* `childNodes` — live [NodeList](https://developer.mozilla.org/en-US/docs/Web/API/NodeList) with children
+* `firstChild` — first child Node or null
+* `innerText` — the text content of node _and_ its descendants (setting this property removes all children and replaces them with a single text node)
+* `lastChild` — last child Node or null
+* `nextSibling` — next sibling Node or null
+* `nodeName` — the Node's name (examples: `H1`, `#text`, `#document`)
+* `nodeType` — the Node type as an int value
+* `nodeValue` — the text content for [Comment](https://developer.mozilla.org/en-US/docs/Web/API/Comment)/[Text](https://developer.mozilla.org/en-US/docs/Web/API/Text) nodes, null otherwise
+* `parentNode` — the parent Node or null
+* `previousSibling` — previous sibling Node or null
+
+**Useful Methods**
+
+* `appendChild( Node )` — adds Node to end of children (if Node already exists somewhere else in the document, it will be moved to the new position)
+* `cloneNode( deep )` — returns copy of node (including children if deep -> true) (doesn't include event listeners)
+* `contains( Node )` — returns whether Node is a descendant
+* `hasChildNodes()` — returns true/false
+* `insertBefore( newNode, refNode )` — inserts newNode before refNode
+* `removeChild( Node )` — removes child
+* `replaceChild( newNode, oldNode )` — replaces oldNode with newNode
 
 ## HTML Elements
 
