@@ -143,3 +143,9 @@ When I tested this using my [localStorage Explorer](https://github.com/odigity/a
 * In Firefox, the same file URI loaded in two different tabs share a localStorage area and trigger `storage events in the other, but each distinct file URI is allocated a separate localStorage area.
 
 Just another reason to avoid `file://` URIs.
+
+---
+
+For fun:
+
+https://blogs.msdn.microsoft.com/freeassociations/2005/05/19/the-bizarre-and-unhappy-story-of-file-urls/
