@@ -1,0 +1,1 @@
+_This doc is for the `git` command-line tool, not GitHub or any GUIs._
