@@ -1,5 +1,14 @@
 _This doc explores the concepts and and on-disk representation of a Git repository and its operations._
 
+---
+
+* [Domain Model](#domain-model)
+    * [Commits](#commits)
+    * [Branches](#branches)
+    * [Merging](#merging)
+
+---
+
 [Git](https://git-scm.com/) is a revision control system usually used for source code, though storing binary assets is acceptable and common (preferably small ones).
 
 Git has a radically different architecture than RCSes that came before it, so be careful when trying to apply your understanding of another system (like CVS, Subversion, or MS SourceSafe) to learning Git.
