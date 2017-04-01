@@ -1,13 +1,11 @@
-_This doc explores the concepts and and on-disk representation of a Git repository and its operations._
-
----
-
 * [Domain Model](#domain-model)
     * [Commits](#commits)
     * [Branches](#branches)
     * [Merging](#merging)
 
 ---
+
+_This doc explores the concepts and and on-disk representation of a Git repository and its operations._
 
 [Git](https://git-scm.com/) is a revision control system usually used for source code, though storing binary assets is acceptable and common (preferably small ones).
 
