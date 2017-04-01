@@ -1,3 +1,11 @@
+* [Run a Web Server](#run-a-web-server)
+* [Open as a File](#open-as-a-file)
+    * [Domain and Base URL](#domain-and-base-url)
+    * [Rooted Paths](#rooted-paths)
+    * [Same-Origin Policy](#same-origin-policy)
+
+---
+
 There are two ways to use your browser to view HTML documents on your computer while working on them:
 * open as a file
 * run a web server locally _(recommended)_
