@@ -1,6 +1,6 @@
-_This doc explores the concepts and and on-disk representation of a Git repository and operations on it._
+_This doc explores the concepts and and on-disk representation of a Git repository and its operations._
 
-Git is a revision control system usually used for source code, though storing binary assets is acceptable and common (preferably small ones).
+[Git](https://git-scm.com/) is a revision control system usually used for source code, though storing binary assets is acceptable and common (preferably small ones).
 
 Git has a radically different architecture than RCSes that came before it, so be careful when trying to apply your understanding of another system (like CVS, Subversion, or MS SourceSafe) to learning Git.
 Even some commands that seem similar probably don't behave the way you expect.
@@ -29,7 +29,8 @@ You can view the history of commits, compare any two (or more) commits, jump bac
 
 A _branch_ is simply a lightweight movable pointer to a commit.
 While commits are identified by a checksum (aka _hash_) called a _SHA-1_, branches are usually given nice, meaningful names like "edge" and "feature7".
-(SHA-1s look like this: `8bb42b072078fe86a1b7568393bcd47929d3a784`)
+
+SHA-1 is a cryptographically-secure hashing algorithm that turns any value into a 40-hexdigit string that looks like this: `8bb42b072078fe86a1b7568393bcd47929d3a784`
 
 **master**
 
@@ -57,5 +58,37 @@ Every time you perform a commit, the current branch pointer will be advanced (re
 
 **Creating Branches**
 
+You can create as many branches as you want, whenever you want, pointed at any commit you want.
+Just specify the commit when creating the branch.
+(The default is to create a branch pointed at your current commit.)
 
+Let's say you're on the master branch at C3 and want to branch off from there to work on a feature, so you create a branch called "feature1" and switch to it.
+(These kinds of branches are often called "feature" or "topic" branches.)
 
+    C1  <-  C2  <-  C3  <-  master
+                     ^
+                 feature1  <-  HEAD
+
+You can think make commits on that branch:
+
+    C1  <-  C2  <-  C3  <-  master
+                     ^
+                    C4  <-  feature1  <-  HEAD
+
+You can switch back to master and make more commits there:
+
+    C1  <-  C2  <-  C3  <-  C5  <-  master  <-  HEAD
+                     ^
+                    C4  <-  feature1
+
+Then do some work on yet another feature:
+
+                            C6  <-  feature2  <-  HEAD
+                             v
+    C1  <-  C2  <-  C3  <-  C5  <-  master
+                     ^
+                    C4  <-  feature1
+
+And so on.
+
+### Merging
