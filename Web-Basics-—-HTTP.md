@@ -1,3 +1,8 @@
+* [Request Messages](#request-messages)
+* [Response Messages](#response-messages)
+
+---
+
 HTTP stands for HyperText Transfer Protocol, and is a text-based client/server network protocol, usually spoken over a TCP connection.
 It uses a simple request/response loop to let web clients (usually browsers) fetch web resources (usually HTML documents) from web servers.
 
