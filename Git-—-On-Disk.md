@@ -1,6 +1,12 @@
 * [The Object DB](#the-object-db)
     * [Object Types](#object-types)
-* [Refs and HEAD](#refs-and-head)
+    * [Diagram](#diagram)
+* [Refs](#refs)
+    * [HEAD](#head)
+    * [Diagram](#diagram)
+* [Tags](#tags)
+    * [Lightweight](#lightweight)
+    * [Annotated](#annotated)
 
 ---
 
@@ -41,6 +47,80 @@ There are four types of Git objects:
     * a reference to the root tree object
 * **Tag** — Contains a reference to another object + some metadata.  (Only used when creating an _annotated_ tag, not a _lightweight_ tag.)
 
-## Refs and HEAD
+A commit has:
 
+* zero parents if it's the first commit in the repo
+* one parent if it's a regular commit
+* two or more parents if it's a merge commit
 
+### Diagram
+
+       Commit -> Tree (/) -> Tree (/images/) -> Blob (logo.png)
+          v               -> Blob (index.html)
+    ParentCommit          -> Blob (main.css)
+
+## Refs
+
+Refs (branches and tags) are named references to a commit, and are stored in files named after the ref under `.git/refs/heads/` (for branches) and `.git/refs/tags` (for tags).
+Their contents is simply the SHA-1 of the commit they point to.
+
+For example:
+
+    $ cat .git/refs/heads/master
+    e102490b28eb803c482f167cf2cc0a974c92e963
+
+### HEAD
+
+The branches directory is named `heads` because a branch is the "head" of a chain of commits — not be confused with `HEAD`, which is the ref name that points to the current branch and is stored in `.git/HEAD`:
+
+    $ cat .git/HEAD
+    ref: refs/heads/master
+
+### Diagram
+
+    HEAD  ->  master  ->  commit4  ->  tree4 (/)  ->  other trees and blobs
+                             v
+            some_tag  ->  commit2  ->  tree2 (/)  ->  other trees and blobs
+                             v
+                          commit1  ->  tree1 (/)  ->  other trees and blobs
+                             ^ (like commits)
+         some_branch  ->  commit3  ->  tree3 (/)  ->  other trees and blobs
+
+## Tags
+
+You can tag any Git object.
+
+There are two kinds of tags: _lightweight_ and _annotated_.
+
+### Lightweight
+
+A lightweight tag is just a ref that points to a commit.
+
+    $ cat .git/refs/tags/foo
+    9fbf088968f8c5668ea52bcc07f53042e33bd946
+
+This is the default tag created by `git tag`.
+
+### Annotated
+
+If you create an annotated tag, Git creates a tag object with metadata about the tag, then a ref that points to that tag object.
+
+The metadata is similar to a commit, and includes:
+
+* timestamp
+* author name & email
+* log message
+* a reference to the tagged object (usually a commit)
+
+Example:
+
+    $ cat .git/refs/tags/bar
+    9585191f37f7b0fb9444f35a9bf50de191beadc2
+
+    $ git cat-file -p 9585191f37f7b0fb9444f35a9bf50de191beadc2
+    object 1a410efbd13591db07496601ebc7a059dd55cfe9
+    type commit
+    tag bar
+    tagger Ofer Nave <odigity@gmail.com> Sat May 23 16:48:58 2009 -0700
+
+    my log message for tag 'bar'
