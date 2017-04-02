@@ -123,8 +123,36 @@ Merge branch into current branch.
 
 ## status
 
+    $ git status
+
+Prints a summary of the state of your working tree and the index:
+
+* untracked files (that aren't ignored via `.gitignore`)
+* tracked files that have unstaged modifications
+* tracked files that have staged modifications
+
 ## diff
+
+    $ git diff [paths]
+
+Compares working directory (or specified paths) to index.
+
+    $ git diff --staged
+
+Compares index to repository.
 
 ## log
 
+    $ git log [paths]
+
+Display reverse chronological history of commits on current branch.
+If paths specified, will only show commits affecting those paths.
+
+The `log` command has many useful filter and formatting options.
+
 ## show-ref
+
+    $ git show-ref
+
+Lists references in your repository.
+By default, shows the tags, heads (branches), and remote refs.
