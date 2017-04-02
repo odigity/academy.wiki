@@ -1,4 +1,6 @@
 * [Run a Web Server](#run-a-web-server)
+    * [serve (NPM package)](#serve-(npm-package))
+    * [localhost](#localhost)
 * [Open as a File](#open-as-a-file)
     * [Domain and Base URL](#domain-and-base-url)
     * [Rooted Paths](#rooted-paths)
@@ -18,7 +20,7 @@ The best way to work is to run a web server on your desktop and access the the s
 That most closely simulates real-world conditions, with a web browser connecting to a web server and speaking HTTP.
 (The browser behaves slightly differently when you simply open a file directly.  See [Open as a File](#open-as-a-file) for details.)
 
-**serve** (NPM package)
+### serve (NPM package)
 
 Since you should have [Node.js](https://nodejs.org/en/download/) installed on your desktop for dev purposes anyway, the easiest way to run a web server is install the [serve](https://www.npmjs.com/package/serve) NPM package:
 
@@ -41,7 +43,7 @@ You can change that with the `-p` parameter:
     $ serve -p 5000
     Running on http://localhost:5000
 
-**localhost**
+### localhost
 
 The localhost domain is a special domain that browsers and operating systems recognize as meaning "this computer".
 
