@@ -1,6 +1,7 @@
 (todo)
 
-[[Shell]]
+[[Shell — BASH]]
+[[Shell — Windows]]
 
 ## History
 
