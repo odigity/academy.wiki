@@ -1,12 +1,23 @@
 * [init](#init)
+
+**Files**
+
 * [add](#add)
 * [commit](#commit)
+* [rm](#rm)
+
+**Branches**
+
 * [branch](#branch)
 * [checkout](#checkout)
 * [merge](#merge)
+
+**Introspection**
+
 * [status](#status)
 * [diff](#diff)
 * [log](#log)
+* [show-ref](#show-ref)
 
 ---
 
@@ -42,7 +53,7 @@ A commit performs the following:
 
 * Adds a tree object to the object DB for the staged version of each directory if that version isn't already stored.
 * Adds a commit object to the object DB with the commit metadata and a reference to the root tree object and previous commits (if any).
-* Moves the current branch forward (points current branch to the new commit).
+* Moves the current branch forward (points current branch at the new commit).
 
 Git will open your default editor to enter your commit message.
 After you save and exit the editor, the commit will complete.
@@ -55,11 +66,60 @@ Specify the commit message inline instead of launching an editor.
 
 Will perform the equivalent of `git add -A` before performing the commit.
 
-## branch
+## remove
+
+    $ git rm <files>
+
+A remove performs the following:
+
+* Removes the file from the index.  The next time you commit, the file will be gone and no longer tracked.
+* Removes the file from the working tree if it still exists.
+
+```
+$ git rm --staged <files>
+```
+
+This will only remove the file from the index, while leaving the file in the working tree.
+
+## branch <branch>
+
+    $ git branch <branch>
+
+Creates a new branch pointed at the current commit, but doesn't switch HEAD (current branch pointer) to it.
+
+    $ git branch -d <branch>
+
+Deletes the branch.
+This just deletes the pointer, not the commits or their contents — though unreferenced objects do get garbage collected after a while.
 
 ## checkout
 
+    $ git checkout <branch>
+
+A checkout performs the following:
+
+* Switches HEAD (current branch pointer) to the specified branch.
+* Updates the working tree to match the snapshot at the tip (latest commit) of the specified branch.
+* Updates the index to match the snapshot at the tip (latest commit) of the specified branch.
+
+If you have changes in your working tree that haven't been committed, Git will attempt to carry those changes over to the new working tree if they can be merged in without conflict.
+(If not, it will let you know.)
+
+    $ git checkout -b <branch>
+
+Shortcut to create and switch to branch with one command.
+Equivalent to: `git branch <branch> && git checkout <branch>`
+
+    $ git checkout -b <branch> <ref>
+
+Let's you create a branch off the specified ref instead of HEAD (your current position).
+The ref can be a commit, a tag, or another branch.
+
 ## merge
+
+    $ git merge <branch>
+
+Merge branch into current branch.
 
 ## status
 
@@ -67,3 +127,4 @@ Will perform the equivalent of `git add -A` before performing the commit.
 
 ## log
 
+## show-ref
