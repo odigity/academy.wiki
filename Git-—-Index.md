@@ -2,8 +2,8 @@
 
 The two obvious stores of state are:
 
-* Repository — The collection of committed content, branches, and tags.  (These are stored in `.git/objects/` and `.git/refs/`, respectively.)
-* Working Tree — The files and directories in your project (not including `.git/`), which represent a particular snapshot from the repository plus whatever changes you've made but not committed.
+* **Repository** — The collection of committed content, branches, and tags.  (These are stored in `.git/objects/` and `.git/refs/`, respectively.)
+* **Working Tree** — The files and directories in your project (not including `.git/`), which represent a particular snapshot from the repository plus whatever changes you've made but not committed.
 
 However, between making changes to files and committing those changes is an intermediate step, called _staging_, which updates what's called the _index_.  (Stored at: `.git/index`)
 
@@ -32,9 +32,9 @@ Adding a file to the index is called "staging".
 
 A tracked file can be in one of three states:
 
-* Committed — The current version is safely stored in your local repository.
-* Modified — You have changed the file but have not staged or committed it yet.
-* Staged — You have changed the file, and staged it after changing it.  (The current version will go into your next commit.)
+* **Committed** — The current version is safely stored in your local repository.
+* **Modified** — You have changed the file but have not staged or committed it yet.
+* **Staged** — You have changed the file, and staged it after changing it.  (The current version will go into your next commit.)
 
 The commit operation simply uses the index to create the snapshot for the commit.
 
