@@ -6,3 +6,8 @@ Recommended order:
 * [[Git — Core Commands]]
 * [[Git — Remotes]] — Collaborating (Fetch, Pull, Push)
 * [[Git — Cheatsheet]]
+
+**References**
+
+* [The Free Official Git Book](https://git-scm.com/book/en/v2)
+* [The Git Reference Docs](https://git-scm.com/docs/)
