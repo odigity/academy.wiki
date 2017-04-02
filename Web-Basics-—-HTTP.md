@@ -1,5 +1,11 @@
 * [Request Messages](#request-messages)
+    * [The Request Line](#the-request-line)
+    * [Request Headers](#request-headers)
+    * [The Host Header](#the-host-header)
 * [Response Messages](#response-messages)
+    * [Status Line](#status-line)
+    * [Response Headers](#response-headers)
+    * [Response Body](#response-body)
 
 ---
 
@@ -23,7 +29,7 @@ User-Agent: Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1)
 (blank line)
 ```
 
-**The Request Line**
+### The Request Line
 
 The first line, called the _request line_ or _start line_, has three parts:
 
@@ -34,7 +40,7 @@ The first line, called the _request line_ or _start line_, has three parts:
 > In HTTP/1.0, the connection was closed after one request/response.
 > HTTP/1.1 allows the web server to choose to keep the connection open for a short time so the client can send multiple requests without the overhead of establishing a new connection each time.
 
-**Request Headers**
+### Request Headers
 
 After the first line comes a series of optional headers which can provide more information about either the request or the client doing the requesting.
 Each header consists of a name, a colon (:), and a value, and is terminated by a newline character.
@@ -43,7 +49,7 @@ For example, the `Accept-Language` header informs the web server what languages 
 
 (See: [Headers on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers))
 
-**The Host Header**
+### The Host Header
 
 The `Host` header is of special importance.
 When you tell the browser to request a web resource, it converts the domain name to an IP address, then connects to that IP address.
@@ -74,7 +80,7 @@ X-Pad: avoid browser bug
 <html><body><h1>It works!</h1></body></html>
 ```
 
-**Status Line**
+### Status Line
 
 The first line, called the _status line_, has three parts:
 
@@ -82,12 +88,12 @@ The first line, called the _status line_, has three parts:
 * Status Code — A three-digit number indicating a particular success or failure condition.  The most common are 200 (successful GET) and 404 (resource not found error)  (See: [Status Codes on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status))
 * Status Text — A text label for the status code that's easier to understand if you don't have the codes memorized.  (200 -> `OK`, 404 -> `Not Found`, etc)
 
-**Response Headers**
+### Response Headers
 
 Like request headers.
 (They even share many of the same header names for the same purpose.)
 
-**Response Body**
+### Response Body
 
 The last part of the response message (after the empty line) will contain either the requested resource or a longer error message / document.
 
