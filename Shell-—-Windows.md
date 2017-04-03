@@ -55,22 +55,3 @@ From [CygWin](https://en.wikipedia.org/wiki/Cygwin) (Wikipedia):
 > Cygwin consists of two parts: a dynamic-link library (DLL) as an API compatibility layer in the form of a C standard library providing a substantial part of the POSIX API functionality, and an extensive collection of software tools and applications that provide a Unix-like look and feel.
 
 CygWin is still maintained by employees of Red Hat and other volunteers, but these days, it probably makes more sense to try Bash/WSL or PowerShell, which basically obsolete the benefits of CygWin.
-
---
-
-Cygwin is a great tool if you want to live entirely in Windows and want to drive/automate Windows tasks with bash scripts. However, Cygwin is unable to run unmodified Linux binaries.
-
-That's where WSL steps in:
-
-The Windows Subsystem for Linux (WSL), is a new layer of the Windows kernel which aims to provide a high degree of compatibility with the Linux kernel ABI. This allows native, unmodified, Linux ELF64 binaries to run on WSL.
-
-This is how WSL can run a genuine Ubuntu user-land distro, and any packages you download from apt-get, or .deb packages from elsewhere, without any changes.
-
-The point of WSL is to enable developers working on Windows to be able to run many of the tools, and to work on many projects, which depend on Linux binaries, features, behaviors, filesystem layout, process model, etc.
-
-While WSL is still early in its implementation, we're working hard to improve the breadth and depth of our syscall implementations to steadily improve WSL's ability to run an ever larger set of tools, and support a rapidly growing number of Ruby, Java, node, etc. packages and projects.
-
- -- http://askubuntu.com/questions/813848/what-are-the-benefits-of-windows-bash-instead-of-cygwin
-
-
-
