@@ -55,3 +55,5 @@ From [CygWin](https://en.wikipedia.org/wiki/Cygwin) (Wikipedia):
 > Cygwin consists of two parts: a dynamic-link library (DLL) as an API compatibility layer in the form of a C standard library providing a substantial part of the POSIX API functionality, and an extensive collection of software tools and applications that provide a Unix-like look and feel.
 
 CygWin is still maintained by employees of Red Hat and other volunteers, but these days, it probably makes more sense to try Bash/WSL or PowerShell, which basically obsolete the benefits of CygWin.
+
+* [Windows Bash vs CygWin](http://askubuntu.com/questions/813848/what-are-the-benefits-of-windows-bash-instead-of-cygwin) (StackOverflow)
