@@ -1,5 +1,7 @@
 As a software developer or system administrator, it is imperative that you become at least casually familiar with the command line interface of your operating system, called a _shell_.
 
+You can do some things via GUIs, but ultimately, there's no substitute for a good command line.
+
 ## UNIX-Like OSes
 
 The two UNIX-like OSes you are most likely to encounter are:
