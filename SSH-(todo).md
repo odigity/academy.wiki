@@ -1,13 +1,7 @@
-(todo)
+Developing software and administering systems frequently requires working on the command line in a [[Shell]].
+The best way to connect to a shell on a remote server is SSH.
 
-[[Shell — BASH]]
-[[Shell — Windows]]
-
-## History
-
-### Telnet
-
-### RSH
+_(Before SSH, there was [[Telnet]].)
 
 ## SSH
 
