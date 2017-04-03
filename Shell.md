@@ -12,7 +12,14 @@ Luckily, all of the above have the same shell as their default: [[Shell — BASH
 ## Windows
 
 Windows originally had MS-DOS as it's shell, which was crude and limited.
+This was later replaced with `cmd.exe`, which still sucked.
 
+Recently, Microsoft added two new interesting shell options:
+
+* **Windows PowerShell** — The successor of `cmd.exe`, it is far more powerful UNIX-like.  (For example, it has pipelines.)
+* **Bash/WSL** — A join effort by Microsoft and Canonical (makes of Ubuntu) to built Linux binary compatibility into the kernel and provide a built-in Bash-compatible shell.
+
+Learn more: [[Shell — Windows]]
 
 ## Mobile
 
