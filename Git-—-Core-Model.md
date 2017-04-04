@@ -20,7 +20,7 @@ It is Git's innovative architecture that makes possible Git's two "killer" featu
 * **Cheap Branches** — In most previous RCSes, creating a branch was an expensive and slow operation, which discourage casual branching.  In Git, creating a branch is almost zero effort, which has significantly informed the kinds of workflows that Git users have evolved and adopted.
 * **Fully Peer-to-Peer** — Most previous RCSes relied on a central repository to provide access control and control commit acceptance / rejection.  Git is completely peer-to-peer, which means no repository is more special than any other — all can operate independently, and all can communicate with each other to share data.
 
-Git is fundamentally a content-addressable filesystem with a VCS user interface written on top of it.
+Git is fundamentally a content-addressable filesystem with a RCS user interface written on top of it.
 
 ## Commits
 
